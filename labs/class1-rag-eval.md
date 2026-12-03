@@ -88,8 +88,14 @@ This demonstrates that the current oracle is both too restrictive in the wording
 
 The retrieval and generation tests are separated because they have different computational costs and purposes. Retrieval tests are fast and deterministic, so running them on every push provides immediate feedback and helps identify defects early. Generation tests require repeated LLM calls, take longer to execute, and may produce nondeterministic results. Running generation tests nightly or manually allows for more comprehensive regression testing without slowing down every commit. This follows the continuous testing approach of running fast smoke tests on each commit and more extensive regression tests nightly.
 
+After committing and pushing my changes, I verified that the GitHub Actions workflow automatically executed the retrieval job while skipping the generation job. The retrieval job failed because of the previously identified retrieval defects involving the pay-bill, cancel-synonym, and billing-synonym cases. This demonstrates that the CI pipeline is functioning as intended by automatically detecting existing defects and providing feedback when changes are pushed.
+
 ## Submit
 
 Push `eval-log.md`, your updated `golden.json`, and a short paragraph answering: *What can these tests tell you about the chatbot, and what can't they tell you?*
+
+## Final Reflection
+
+These tests can identify retrieval failures, unsupported responses, vulnerabilities to prompt injection, and weaknesses in the evaluation oracles themselves. In this lab, extending the golden set revealed limitations in TF-IDF retrieval and demonstrated that the fallback oracle can incorrectly accept or reject responses. However, these tests cannot guarantee that the chatbot will answer every possible question correctly or resist every adversarial attack. The golden set covers a limited number of scenarios, LLM responses may be nondeterministic, and the oracles themselves are imperfect. Passing a test suite provides evidence of chatbot quality but does not prove overall correctness, reliability, or security.
 
 Use only the fictional clinic data. Never enter real patient information.
